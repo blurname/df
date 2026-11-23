@@ -27,6 +27,13 @@ const links: LinkDef[] = [
   [".config/elvish", "elvish"],
   [".config/zellij", "zellij"],
   [".config/herdr/config.toml", "herdr/config.toml"],
+  [".config/herdr-app/keys.json", "herdr-app/keys.json"],
+  [".config/herdr-app/layouts/tui-light.json", "herdr-app/layouts/tui-light.json"],
+  [".config/herdr-app/mods/agent-search", "herdr-app/mods/agent-search"],
+  [".config/herdr-app/mods/space-bar", "herdr-app/mods/space-bar"],
+  [".config/herdr-app/mods/spaces-text", "herdr-app/mods/spaces-text"],
+  [".config/herdr-app/mods/tui-keys", "herdr-app/mods/tui-keys"],
+  [".config/herdr-app/themes/tui-light.json", "herdr-app/themes/tui-light.json"],
   [".config/rex/init.lua", "rex/init.lua"],
   [".config/rex/git-tabs.lua", "rex/git-tabs.lua"],
   [".config/bottom", "bottom"],
@@ -36,9 +43,18 @@ const links: LinkDef[] = [
   [".config/carapace", "carapace"],
   [".config/starship.toml", "starship.toml"],
   [".config/ghostty/config", "ghostty/config"],
+  [".config/karabiner/dock-slot.py", "karabiner/dock-slot.py"],
+  [
+    ".config/karabiner/assets/complex_modifications/windows-dock-slots.json",
+    "karabiner/assets/complex_modifications/windows-dock-slots.json",
+  ],
   [
     ".config/karabiner/assets/complex_modifications/windows-like-macos.json",
     "karabiner/assets/complex_modifications/windows-like-macos.json",
+  ],
+  [
+    ".config/karabiner/assets/complex_modifications/herdr-app-prefix.json",
+    "karabiner/assets/complex_modifications/herdr-app-prefix.json",
   ],
   [".tmux.conf", "tmux/.tmux.conf"],
   [".bashrc", ".bashrc"],
@@ -60,6 +76,14 @@ const skillLinks: LinkDef[] = readdirSync(join(DF, "claude/skills")).flatMap(
     [`.codex/skills/${name}`, `claude/skills/${name}`],
   ],
 );
+
+// gemini / antigravity 专用全局 skills
+const geminiSkillLinks: LinkDef[] = existsSync(join(DF, "gemini/skills"))
+  ? readdirSync(join(DF, "gemini/skills")).map((name): LinkDef => [
+      `.gemini/config/skills/${name}`,
+      `gemini/skills/${name}`,
+    ])
+  : [];
 
 // 特殊路径链接（使用绝对路径）
 const specialLinks: AbsoluteLinkDef[] = [
@@ -91,7 +115,7 @@ function createLink(linkPath: string, targetPath: string): void {
 }
 
 // 处理常规链接
-for (const [linkRel, targetRel] of [...links, ...skillLinks]) {
+for (const [linkRel, targetRel] of [...links, ...skillLinks, ...geminiSkillLinks]) {
   const linkPath = join(HOME, linkRel);
   const targetPath = join(DF, targetRel);
   createLink(linkPath, targetPath);
