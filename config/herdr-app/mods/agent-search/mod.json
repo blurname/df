@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "Find Agent",
+  "overlay": { "kind": "popup", "at": "top", "offset": 40, "width": 600, "height": 420 }
+}

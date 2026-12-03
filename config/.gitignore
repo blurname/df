@@ -46,6 +46,9 @@ zellij/layout/mb.kdl
 !/git
 !/herdr
 /herdr/plugins/
+!/herdr-app/
+/herdr-app/mods/*/gpui-kit.d.ts
+/herdr-app/mods/*/jsconfig.json
 !/rex
 !/i3
 lazygit/state.yml

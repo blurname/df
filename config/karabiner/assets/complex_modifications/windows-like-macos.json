@@ -31,7 +31,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -63,7 +64,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -95,7 +97,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -127,7 +130,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -158,7 +162,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -189,7 +194,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -221,7 +227,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -253,7 +260,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -284,7 +292,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -310,7 +319,8 @@
               "type": "frontmost_application_unless",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -1894,7 +1904,8 @@
               "type": "frontmost_application_if",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
@@ -1926,7 +1937,8 @@
               "type": "frontmost_application_if",
               "bundle_identifiers": [
                 "^com\\.mitchellh\\.ghostty$",
-                "^com\\.superlogical\\.rex$"
+                "^com\\.superlogical\\.rex$",
+                "^dev\\.herdr\\.app$"
               ]
             }
           ]
