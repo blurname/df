@@ -265,7 +265,9 @@ dsh-tui() {
   return $rc
 }
 
-agy() { command agy --dangerously-skip-permissions "$@"; }
+# Force 16-color ANSI so `colorScheme: "terminal"` maps code blocks to ANSI 15
+# (tui-light dark gray) instead of hardcoded 256-color 252 (#d0d0d0 on #dadada).
+agy() { env -u COLORTERM TERM=xterm agy --dangerously-skip-permissions "$@"; }
 
 # ---- adx (location + history; must be last so its bindings win) ----------
 eval "$(adx init zsh)"
