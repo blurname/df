@@ -42,6 +42,7 @@ zellij/layout/mb.kdl
 !/niri
 !/claude
 !/codex
+!/gemini
 !/dsh
 !/git
 !/herdr
