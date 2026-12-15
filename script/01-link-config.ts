@@ -85,6 +85,14 @@ const geminiSkillLinks: LinkDef[] = existsSync(join(DF, "gemini/skills"))
     ])
   : [];
 
+// gemini / antigravity 专用全局 plugins
+const geminiPluginLinks: LinkDef[] = existsSync(join(DF, "gemini/plugins"))
+  ? readdirSync(join(DF, "gemini/plugins")).map((name): LinkDef => [
+      `.gemini/config/plugins/${name}`,
+      `gemini/plugins/${name}`,
+    ])
+  : [];
+
 // 特殊路径链接（使用绝对路径）
 const specialLinks: AbsoluteLinkDef[] = [
   [lazygitConfigPath, join(DF, "lazygit")],
@@ -115,7 +123,12 @@ function createLink(linkPath: string, targetPath: string): void {
 }
 
 // 处理常规链接
-for (const [linkRel, targetRel] of [...links, ...skillLinks, ...geminiSkillLinks]) {
+for (const [linkRel, targetRel] of [
+  ...links,
+  ...skillLinks,
+  ...geminiSkillLinks,
+  ...geminiPluginLinks,
+]) {
   const linkPath = join(HOME, linkRel);
   const targetPath = join(DF, targetRel);
   createLink(linkPath, targetPath);
