@@ -53,14 +53,14 @@
 | [script/01-link-config.ts](../script/01-link-config.ts) | 配置软链接清单 |
 | [config/rex/Muted Light.ghostty](../config/rex/Muted%20Light.ghostty) | 终端配色 |
 | [config/.zshrc](../config/.zshrc) | Rex CLI 路径和 TERM 环境处理 |
-| [Karabiner 配置](../config/karabiner/assets/complex_modifications/windows-like-macos.json) | 内置与外接键盘的修饰键映射 |
+| [winmac-keys](../tools/winmac-keys/main.swift) | 内置与外接键盘的修饰键映射 |
 | macOS 偏好域 `com.superlogical.rex` | 客户端外观设置；未全部纳入 Lua 配置 |
 
 日常只改相关文件，不为了更新 Rex 而运行会重建所有软链接的脚本。
 
 ## 快捷键
 
-Lua 中的前缀是 ``alt+`>``。结合当前 Karabiner 映射，实际操作为：
+Lua 中的前缀是 ``alt+`>``。结合当前 `winmac-keys` 映射，实际操作为：
 
 - Mac 内置键盘：**左 Command + 反引号（`）**。
 - 外接键盘：**左 Alt + 反引号（`）**。

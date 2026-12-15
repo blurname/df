@@ -43,19 +43,6 @@ const links: LinkDef[] = [
   [".config/carapace", "carapace"],
   [".config/starship.toml", "starship.toml"],
   [".config/ghostty/config", "ghostty/config"],
-  [".config/karabiner/dock-slot.py", "karabiner/dock-slot.py"],
-  [
-    ".config/karabiner/assets/complex_modifications/windows-dock-slots.json",
-    "karabiner/assets/complex_modifications/windows-dock-slots.json",
-  ],
-  [
-    ".config/karabiner/assets/complex_modifications/windows-like-macos.json",
-    "karabiner/assets/complex_modifications/windows-like-macos.json",
-  ],
-  [
-    ".config/karabiner/assets/complex_modifications/herdr-app-prefix.json",
-    "karabiner/assets/complex_modifications/herdr-app-prefix.json",
-  ],
   [".tmux.conf", "tmux/.tmux.conf"],
   [".bashrc", ".bashrc"],
   [".zshrc", ".zshrc"],
