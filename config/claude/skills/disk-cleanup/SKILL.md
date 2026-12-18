@@ -34,6 +34,7 @@ python3 "$(dirname "<SKILL_PATH>")/scripts/audit.py"
 
 ### 梯队 1：纯开发缓存（零代码/零业务数据风险，可一键回收）
 - **Docker / OrbStack**：`docker container prune -f && docker builder prune -a -f && docker image prune -a -f`
+  - **容器内 Go 编译缓存卷（`*_go-build-cache`）**：对审计列出的挂载该卷的运行中容器直接执行 `docker exec <container> go clean -cache`（不停容器、不动业务数据卷，零风险）。
   - **红线**：默认**不动运行中容器**，**不执行 `docker volume prune`**（除非用户明确授权清理未挂载数据卷）。
 - **Go 编译缓存**：`go clean -cache`（清理 `~/Library/Caches/go-build`）
 - **npm 缓存**：`npm cache clean --force && rm -rf ~/.npm/_cacache`

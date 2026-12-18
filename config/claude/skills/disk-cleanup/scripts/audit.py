@@ -3,6 +3,7 @@
 
 from collections import defaultdict
 from datetime import date, datetime
+import json
 import os
 import pathlib
 import subprocess
@@ -51,11 +52,80 @@ def print_disk_overview() -> None:
                 print(' ', line)
 
 
+def parse_docker_size_mb(size_str: str) -> float:
+    s = size_str.strip().upper()
+    for suf, mult in (('TB', 1024 * 1024), ('GB', 1024), ('MB', 1), ('KB', 1 / 1024), ('B', 1 / (1024 * 1024))):
+        if s.endswith(suf):
+            try:
+                return float(s[:-len(suf)]) * mult
+            except ValueError:
+                return 0.0
+    return 0.0
+
+
 def print_docker() -> None:
     out = run(['docker', 'system', 'df'])
-    if out:
-        print('\n=== DOCKER / ORBSTACK ===')
-        print(out)
+    if not out:
+        return
+    print('\n=== DOCKER / ORBSTACK ===')
+    print(out)
+
+    dfv = run(['docker', 'system', 'df', '-v'])
+    if not dfv:
+        return
+
+    in_vol = False
+    vols: list[tuple[float, str, str, str]] = []
+    for line in dfv.splitlines():
+        if line.startswith('Local Volumes space usage:'):
+            in_vol = True
+            continue
+        if in_vol:
+            if line.startswith('Build cache usage:') or not line.strip():
+                if vols:
+                    break
+                continue
+            if line.startswith('VOLUME NAME'):
+                continue
+            parts = line.split()
+            if len(parts) >= 3:
+                vname, links, size_str = parts[0], parts[1], parts[2]
+                vols.append((parse_docker_size_mb(size_str), vname, links, size_str))
+
+    if not vols:
+        return
+
+    vol_to_containers: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    c_ids = run(['docker', 'ps', '-aq']).split()
+    if c_ids:
+        insp_raw = run(['docker', 'inspect', *c_ids])
+        if insp_raw:
+            try:
+                for c in json.loads(insp_raw):
+                    cname = c.get('Name', '').lstrip('/')
+                    state = c.get('State', {}).get('Status', '')
+                    for m in c.get('Mounts', []):
+                        if m.get('Type') == 'volume':
+                            vol_to_containers[m.get('Name', '')].append((cname, state))
+            except json.JSONDecodeError:
+                pass
+
+    go_cache_vols = [v for v in vols if 'go-build-cache' in v[1] and v[0] >= 50]
+    go_cache_vols.sort(reverse=True)
+    if go_cache_vols:
+        total_kb = int(sum(v[0] for v in go_cache_vols) * 1024)
+        print(f'\n=== DOCKER GO-BUILD-CACHE VOLUMES (TIER 1, total {fmt_kb(total_kb)}) ===')
+        for _, vname, _, size_str in go_cache_vols:
+            owners = ', '.join(f'{c}({st})' for c, st in vol_to_containers.get(vname, [])) or '<UNMOUNTED>'
+            print(f'  {size_str:>8} | {vname:40} | {owners}')
+
+    large_other_vols = [v for v in vols if 'go-build-cache' not in v[1] and v[0] >= 500]
+    large_other_vols.sort(reverse=True)
+    if large_other_vols:
+        print('\n=== DOCKER OTHER LARGE VOLUMES (>= 500M, TIER 3 REPORT ONLY) ===')
+        for _, vname, _, size_str in large_other_vols[:10]:
+            owners = ', '.join(f'{c}({st})' for c, st in vol_to_containers.get(vname, [])) or '<UNMOUNTED>'
+            print(f'  {size_str:>8} | {vname:40} | {owners}')
 
 
 def print_tier1_caches() -> None:
